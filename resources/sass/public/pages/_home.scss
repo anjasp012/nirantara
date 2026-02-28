@@ -1,3 +1,8 @@
+body {
+    overflow-x: hidden;
+    --bs-body-bg: #fff;
+}
+
 header {
     overflow-x: hidden;
     min-height: 100vh;
@@ -265,5 +270,218 @@ header {
             width: 30px;
             height: 30px;
         }
+    }
+}
+
+// Global Core Styles
+.font-tenor {
+    font-family: 'Tenor Sans', serif;
+}
+
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+.ls-2 {
+    letter-spacing: 2px;
+}
+
+.ls-3 {
+    letter-spacing: 3px;
+}
+
+.ls-4 {
+    letter-spacing: 4px;
+}
+
+.py-7 {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.py-10 {
+    padding-top: 10rem;
+    padding-bottom: 10rem;
+}
+
+.leading-relaxed {
+    line-height: 1.85;
+}
+
+.bg-light-soft {
+    background-color: #faf9f6;
+}
+
+// Destination Cards
+.card-destination {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+
+    .img-container {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+    }
+
+    .card-content {
+        background: #fff;
+        border-top: 1px solid #fcfcfc;
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 0.8rem;
+            color: #888 !important;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+
+        .img-container img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+// Why Items
+.why-item {
+    .icon-box {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba($primary, 0.05);
+        border-radius: 12px;
+    }
+}
+
+// Testimonial
+.swiper-testimonial {
+    .swiper-pagination-bullet {
+        background: rgba(0, 0, 0, 0.1);
+        opacity: 1;
+        width: 8px;
+        height: 8px;
+        transition: all 0.3s ease;
+
+        &-active {
+            background: $primary;
+            width: 25px;
+            border-radius: 10px;
+        }
+    }
+}
+
+// Horizontal Packages
+.package-horizontal {
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+
+    .package-img {
+        min-height: 250px;
+
+        @include media-breakpoint-up(md) {
+            min-height: auto;
+        }
+    }
+
+    .package-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2.5rem;
+        background: #fff;
+
+        h4 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: #777 !important;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+    }
+
+    &:hover {
+        border-color: $primary;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+    }
+}
+
+// Consultation Section
+.section-consult {
+    z-index: 1;
+
+    .consult-bg {
+        z-index: -2;
+
+        img {
+            filter: brightness(0.7);
+        }
+    }
+
+    .consult-overlay {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+        z-index: -1;
+    }
+
+    .btn-primary {
+        background: $primary;
+        border-color: $primary;
+
+        &:hover {
+            background: darken($primary, 10%);
+            transform: translateY(-3px) scale(1.02);
+        }
+    }
+
+    .btn-outline-light {
+        border-width: 2px;
+
+        &:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-3px);
+        }
+    }
+}
+
+.hover-zoom {
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+    &:hover {
+        transform: scale(1.08);
+    }
+}
+
+// Mobile Adjustments
+@include media-breakpoint-down(lg) {
+    .py-7 {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .display-4 {
+        font-size: 2.5rem;
     }
 }

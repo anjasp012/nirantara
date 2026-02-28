@@ -17,12 +17,18 @@
 <body class="app-page">
     <x-public.navbar />
     {{ $slot }}
+    <x-public.footer />
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     @livewireScripts
     @stack('scripts')
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init();
+        AOS.init({
+            duration: 800,
+            offset: 0,
+            once: true,
+            easing: 'ease-out-quad',
+        });
     </script>
 </body>
 

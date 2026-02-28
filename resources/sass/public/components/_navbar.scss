@@ -7,7 +7,7 @@
     &.scrolled,
     &.menu-open {
         padding: 0.5rem 0; // Reduced from 1rem
-        background: rgba(255, 255, 255, 0.95); // More opaque for readability
+        background: rgba(255, 255, 255, 0.35); // More opaque for readability
         backdrop-filter: blur(20px);
         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
@@ -21,12 +21,12 @@
             color: #333 !important; // Darker for contrast
 
             &::after {
-                background: $primary;
+                background: rgba(8, 8, 8, 1) !important;
             }
 
             &:hover,
             &.active {
-                color: $primary !important;
+                color: rgba(8, 8, 8, 1);
             }
         }
 
@@ -58,7 +58,7 @@
 
     .nav-item {
         .nav-link {
-            color: rgba(255, 255, 255, 0.85) !important;
+            color: rgba(255, 255, 255, 0.85);
             font-family: var(--font-body);
             font-size: 0.85rem;
             font-weight: 500;
@@ -83,7 +83,7 @@
 
             &:hover,
             &.active {
-                color: #fff !important;
+                color: #fff;
 
                 &::after {
                     transform: scaleX(1);

@@ -1,0 +1,151 @@
+header.header-contact {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    .header-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+    }
+
+    .header-overlay {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+        z-index: -1;
+    }
+
+    .breadcrumb {
+        .breadcrumb-item {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+
+            &.active {
+                color: #fff;
+            }
+
+            &+.breadcrumb-item::before {
+                color: rgba(255, 255, 255, 0.3);
+                content: "/";
+            }
+        }
+    }
+}
+
+// Contact channel cards (Phone / Email / WhatsApp)
+.contact-channel-card {
+    background: #f8f9fc;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 1.25rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    width: 100%;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.07);
+        border-color: rgba($primary, 0.2);
+        background: #fff;
+    }
+
+    .icon-box {
+        width: 56px;
+        height: 56px;
+        background: rgba($primary, 0.08);
+        color: $primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1rem;
+        font-size: 1.35rem;
+        margin: 0 auto 1.25rem;
+        transition: all 0.3s ease;
+    }
+
+    &:hover .icon-box {
+        background: $primary;
+        color: #fff;
+    }
+
+    h5 {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: $primary;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+    }
+
+    p {
+        color: #222;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+    }
+
+    .channel-hint {
+        color: #b0b0b0;
+        font-size: 0.75rem;
+    }
+}
+
+// Contact Form
+.contact-form-wrapper {
+    background: #fff;
+    padding: 3.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.07);
+
+    @include media-breakpoint-down(md) {
+        padding: 2rem 1.5rem;
+    }
+
+    .form-control {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 0.5rem;
+        padding: 0.85rem 1rem;
+        font-size: 0.95rem;
+        background: #fafafa;
+        transition: all 0.3s ease;
+
+        &:focus {
+            box-shadow: none;
+            border-color: $primary;
+            background: #fff;
+        }
+
+        &::placeholder {
+            color: rgba(0, 0, 0, 0.3);
+            font-size: 0.85rem;
+        }
+    }
+
+    textarea.form-control {
+        min-height: 130px;
+        resize: none;
+    }
+
+    .form-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        color: #999;
+        margin-bottom: 0.4rem;
+    }
+}
