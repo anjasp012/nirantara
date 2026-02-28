@@ -1,0 +1,354 @@
+.navbar-majestic {
+    transition: all 0.4s ease-in-out;
+    padding: 1.5rem 0; // Reduced from 2.5rem
+    backdrop-filter: blur(0px);
+    border-bottom: 1px solid transparent;
+
+    &.scrolled,
+    &.menu-open {
+        padding: 0.5rem 0; // Reduced from 1rem
+        background: rgba(255, 255, 255, 0.95); // More opaque for readability
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+        .navbar-brand {
+            font-size: 1.1rem; // Scaled down
+            color: #1a1a1a !important;
+        }
+
+        .nav-link {
+            color: #333 !important; // Darker for contrast
+
+            &::after {
+                background: $primary;
+            }
+
+            &:hover,
+            &.active {
+                color: $primary !important;
+            }
+        }
+
+        .btn-nav-cta {
+            background: $primary;
+            color: white;
+            border-color: $primary;
+            padding: 0.6rem 1.8rem; // Smaller
+        }
+    }
+
+    .navbar-brand {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.6rem; // Reduced from 1.8rem
+        letter-spacing: 2px;
+        color: white !important;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+
+        @include media-breakpoint-down(xl) {
+            font-size: 1rem;
+        }
+    }
+
+    .navbar-nav {
+        gap: 0.5rem;
+    }
+
+    .nav-item {
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem !important;
+            position: relative;
+            transition: all 0.3s ease;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0px;
+                left: 1rem;
+                right: 1rem;
+                height: 2px;
+                background: white;
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+                transform-origin: right;
+            }
+
+            &:hover,
+            &.active {
+                color: #fff !important;
+
+                &::after {
+                    transform: scaleX(1);
+                    transform-origin: left;
+                }
+            }
+        }
+    }
+
+    .btn-nav-cta {
+        padding: 0.8rem 2.2rem;
+        border-radius: 50px;
+        font-family: var(--font-body);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.8rem;
+        background: $primary;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: white;
+            border: 1px solid $primary;
+            color: $primary;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    // Dropdown Styling
+    .dropdown-menu {
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: .5rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        margin-top: 15px !important;
+        opacity: 0;
+        visibility: hidden;
+        display: block;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+
+        .dropdown-item {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: #444;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(43, 99, 155, 0.1); // Using primary color approximation
+                color: #2b639b;
+            }
+        }
+    }
+
+    .nav-item.dropdown:hover {
+        .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+
+    .dropdown-toggle::after {
+        display: none;
+    }
+}
+
+// Mobile Toggler Customization
+.navbar-toggler {
+    border: none;
+    padding: 0.5rem;
+    z-index: 1051;
+
+    &:focus {
+        box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+        background-image: none;
+        position: relative;
+        width: 26px;
+        height: 2px;
+        background-color: white; // Default
+        transition: all 0.3s ease;
+        display: block;
+        margin-top: 8px;
+        margin-bottom: 8px;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: white; // Default
+            transition: all 0.3s ease;
+        }
+
+        &::before {
+            top: -8px;
+        }
+
+        &::after {
+            top: 8px;
+        }
+    }
+
+    &[aria-expanded="true"] {
+        .navbar-toggler-icon {
+            background-color: transparent !important;
+
+            &::before {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            &::after {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    }
+}
+
+.navbar-majestic.scrolled .navbar-toggler-icon,
+.navbar-majestic.menu-open .navbar-toggler-icon {
+    background-color: #1a1a1a;
+
+    &::before,
+    &::after {
+        background-color: #1a1a1a;
+    }
+}
+
+.scrolled .navbar-toggler-icon {
+    background-color: #1a1a1a;
+
+    &::before,
+    &::after {
+        background-color: #1a1a1a;
+    }
+}
+
+// Responsive Behavior
+@include media-breakpoint-down(xl) {
+    .navbar-majestic {
+        background: rgba(0, 0, 0, 0.0) !important;
+        backdrop-filter: blur(0px);
+        padding: 1rem 0rem; // Increased padding for more "breath"
+        transition: all 0.3s ease;
+
+        &.scrolled {
+            background: rgba(255, 255, 255, 0.20) !important;
+            padding: 0.8rem 0rem;
+        }
+
+        &.menu-open {
+            background: rgba(8, 8, 8, 0.8) !important;
+            backdrop-filter: blur(25px) !important;
+
+            .navbar-brand {
+                color: white !important;
+            }
+
+            .navbar-toggler-icon {
+
+                &::before,
+                &::after {
+                    background-color: white !important;
+                }
+            }
+        }
+
+        .navbar-collapse {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(8, 8, 8, 0.8); // Darker, cleaner
+            backdrop-filter: blur(25px);
+            padding: 1.5rem 1rem;
+            margin-top: 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+            .navbar-nav {
+                text-align: center;
+                gap: 1rem; // More space between links
+                margin-bottom: 1rem !important;
+
+                .nav-link {
+                    font-size: .8rem;
+                    font-weight: 500;
+                    letter-spacing: 2px;
+                    color: rgba(255, 255, 255, 0.6) !important;
+                    transition: all 0.3s ease;
+
+                    &:active,
+                    &:hover {
+                        color: #fff !important;
+                        transform: scale(1.05);
+                    }
+
+                    &::after {
+                        display: none;
+                    }
+                }
+            }
+
+            .dropdown-menu {
+                background: rgba(255, 255, 255, 0.03);
+                border: none;
+                margin-top: 0 !important;
+                box-shadow: none;
+                text-align: center;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+                transform: none;
+                padding: 1rem 0;
+
+                &.show {
+                    display: block;
+                }
+
+                .dropdown-item {
+                    color: rgba(255, 255, 255, 0.6);
+                    padding: 1rem;
+                    font-size: 1rem;
+
+                    &:hover {
+                        background: transparent;
+                        color: white;
+                    }
+                }
+            }
+
+            .btn-nav-cta {
+                width: 100%;
+                padding: .6rem;
+                justify-content: center;
+                background: $primary;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                font-size: 1rem;
+                display: flex;
+                align-items: center;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+                @include media-breakpoint-down(xl) {
+                    &:hover {
+                        background-color: #fff;
+                        color: $primary;
+                        border-color: $primary;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+.app-page {
+    --font-display: 'Tenor Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-body);
+
+    .container-fluid {
+        padding: 0 calc(var(--bs-gutter-x) * 1.5);
+
+        @include media-breakpoint-down(lg) {
+            padding: 0 calc(var(--bs-gutter-x) * 0.5);
+        }
+    }
+
+    @import 'components/navbar';
+    @import 'pages/home';
+}
