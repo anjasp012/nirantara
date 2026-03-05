@@ -1,33 +1,50 @@
-document.addEventListener('livewire:initialized', () => {
-    window.showToast = function(type, message) {
-        var toastEl = document.getElementById('liveToast');
-        var toastIconContainer = document.getElementById('toastIconContainer');
-        var toastIcon = document.getElementById('toastIcon');
-        var toastTitle = document.getElementById('toastTitle');
-        var toastBody = document.getElementById('toastBody');
+window.showToast = function(type, message) {
+    var toastEl = document.getElementById('liveToast');
+    if (!toastEl) return;
 
-        // Define Styles
-        var styles = {
-            success: { bg: '#ECFDF5', iconBg: '#10B981', icon: 'bi-check-lg', color: '#047857', title: 'Success' },
-            error: { bg: '#FEF2F2', iconBg: '#EF4444', icon: 'bi-x-lg', color: '#991B1B', title: 'Error' },
-            warning: { bg: '#FFFBEB', iconBg: '#F59E0B', icon: 'bi-exclamation-triangle', color: '#92400E', title: 'Warning' },
-            info: { bg: '#EFF6FF', iconBg: '#3B82F6', icon: 'bi-info-circle', color: '#1E40AF', title: 'Information' }
-        };
+    var toastIconContainer = document.getElementById('toastIconContainer');
+    var toastIcon = document.getElementById('toastIcon');
+    var toastTitle = document.getElementById('toastTitle');
+    var toastBody = document.getElementById('toastBody');
 
-        var style = styles[type] || styles.info;
-
-        toastEl.style.backgroundColor = style.bg;
-        toastIconContainer.style.backgroundColor = style.iconBg;
-        toastIcon.className = 'bi ' + style.icon + ' text-white';
-        toastTitle.style.color = style.color;
-        toastTitle.textContent = style.title;
-        toastBody.textContent = message;
-
-        var toast = new bootstrap.Toast(toastEl, { autohide: true, delay: 5000 });
-        toast.show();
+    // Admin theme styling for toast
+    // Clean white background with left border accent
+    var styles = {
+        success: { border: '4px solid #10B981', iconBg: '#ECFDF5', icon: 'bi-check-circle-fill', iconColor: '#10B981', title: 'Success' },
+        error: { border: '4px solid #EF4444', iconBg: '#FEF2F2', icon: 'bi-x-circle-fill', iconColor: '#EF4444', title: 'Error' },
+        warning: { border: '4px solid #F59E0B', iconBg: '#FFFBEB', icon: 'bi-exclamation-triangle-fill', iconColor: '#F59E0B', title: 'Warning' },
+        info: { border: '4px solid #3B82F6', iconBg: '#EFF6FF', icon: 'bi-info-circle-fill', iconColor: '#3B82F6', title: 'Information' }
     };
 
-    Livewire.on('toast', ({ type, message }) => {
-        window.showToast(type, message);
+    var style = styles[type] || styles.info;
+
+    toastEl.style.borderLeft = style.border;
+    toastEl.style.backgroundColor = '#ffffff';
+    toastIconContainer.style.backgroundColor = style.iconBg;
+    toastIconContainer.style.color = style.iconColor;
+
+    // Reset classes and apply new
+    toastIcon.className = 'bi ' + style.icon + ' fs-4';
+
+    toastTitle.style.color = '#1f2937';
+    toastTitle.textContent = style.title;
+
+    toastBody.style.color = '#6b7280';
+    toastBody.textContent = message;
+
+    var toast = new bootstrap.Toast(toastEl, { autohide: true, delay: 5000 });
+    toast.show();
+};
+
+document.addEventListener('livewire:initialized', () => {
+    Livewire.on('toast', (event) => {
+        let payload = event;
+        if (Array.isArray(event)) {
+            payload = event[0];
+        }
+
+        if (payload && payload.message) {
+            window.showToast(payload.type || 'success', payload.message);
+        }
     });
 });

@@ -10,12 +10,14 @@ Route::group(['prefix' => 'admin/packages'], function () {
     Route::livewire('/{package}/ubah', 'pages::admin.packages.ubah')->name('admin.packages.ubah');
 });
 
-// Other Admin Pages (Shells)
-Route::livewire('/admin/bookings', 'pages::admin.bookings')->name('admin.bookings');
-Route::livewire('/admin/destinations', 'pages::admin.destinations')->name('admin.destinations');
-Route::livewire('/admin/itineraries', 'pages::admin.itineraries')->name('admin.itineraries');
-Route::livewire('/admin/addons', 'pages::admin.addons')->name('admin.addons');
-Route::livewire('/admin/pages', 'pages::admin.pages')->name('admin.pages');
+// Destinations CRUD
+Route::group(['prefix' => 'admin/destinations'], function () {
+    Route::livewire('/', 'pages::admin.destinations.index')->name('admin.destinations.index');
+    Route::livewire('/tambah', 'pages::admin.destinations.tambah')->name('admin.destinations.tambah');
+    Route::livewire('/{destination}/ubah', 'pages::admin.destinations.ubah')->name('admin.destinations.ubah');
+});
+
+// Other Admin Pages
 Route::livewire('/admin/gallery', 'pages::admin.gallery')->name('admin.gallery');
 Route::livewire('/admin/testimonials', 'pages::admin.testimonials')->name('admin.testimonials');
 Route::livewire('/admin/blog', 'pages::admin.blog')->name('admin.blog');

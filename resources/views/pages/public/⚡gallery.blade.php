@@ -3,42 +3,22 @@
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Computed;
+use App\Models\Gallery;
 
 new class extends Component {
     use WithPagination;
 
-    public array $allImages = [
-        ['id' => 1, 'src' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200', 'title' => 'Sacred Monkey Forest', 'cat_label' => 'Nature'],
-        ['id' => 2, 'src' => 'https://plus.unsplash.com/premium_photo-1661852023400-336338e3a890?q=80&w=1200', 'title' => 'Kelingking Beach Bali', 'cat_label' => 'Beach'],
-        ['id' => 3, 'src' => 'https://images.unsplash.com/photo-1602491453631-e2a5ad90a131?q=80&w=1200', 'title' => 'Uluwatu Temple', 'cat_label' => 'Temple'],
-        ['id' => 4, 'src' => 'https://images.unsplash.com/photo-1518730573647-359c73385dc5?q=80&w=1200', 'title' => 'Mount Batur Sunrise', 'cat_label' => 'Nature'],
-        ['id' => 5, 'src' => 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=1200', 'title' => 'Tegalalang Rice Field', 'cat_label' => 'Culture'],
-        ['id' => 6, 'src' => 'https://images.unsplash.com/photo-1559628233-eb1b1a45564b?q=80&w=1200', 'title' => 'Bali Coastline High', 'cat_label' => 'Beach'],
-        ['id' => 7, 'src' => 'https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?q=80&w=1200', 'title' => 'Traditional Ceremony', 'cat_label' => 'Culture'],
-        ['id' => 8, 'src' => 'https://images.unsplash.com/photo-1546484475-7f7bd55792da?q=80&w=1200', 'title' => 'Tanah Lot Temple', 'cat_label' => 'Temple'],
-        ['id' => 9, 'src' => 'https://images.unsplash.com/photo-1570789210967-2cac24afeb00?q=80&w=1200', 'title' => 'Seminyak Sunset', 'cat_label' => 'Beach'],
-        ['id' => 10, 'src' => 'https://images.unsplash.com/photo-1581889470536-467bdbe30cd0?q=80&w=1200', 'title' => 'Water Palace Bali', 'cat_label' => 'Temple'],
-        ['id' => 11, 'src' => 'https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=1200', 'title' => 'Nusa Penida Secret', 'cat_label' => 'Nature'],
-        ['id' => 12, 'src' => 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1200', 'title' => 'Kecak Dance Show', 'cat_label' => 'Culture'],
-        ['id' => 13, 'src' => 'https://images.unsplash.com/photo-1573790387438-4da905039392?q=80&w=1200', 'title' => 'Ubud Rice Terrace', 'cat_label' => 'Nature'],
-        ['id' => 14, 'src' => 'https://images.unsplash.com/photo-1503917988258-f87a78e3c995?q=80&w=1200', 'title' => 'Hidden Temple Bali', 'cat_label' => 'Temple'],
-        ['id' => 15, 'src' => 'https://images.unsplash.com/photo-1531778272849-d1dd22444c06?q=80&w=1200', 'title' => 'Nusa Dua Luxury', 'cat_label' => 'Beach'],
-        ['id' => 16, 'src' => 'https://images.unsplash.com/photo-1620835488765-eb5dab1f39e2?q=80&w=1200', 'title' => 'Local Balinese Dancer', 'cat_label' => 'Culture'],
-        ['id' => 17, 'src' => 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200', 'title' => 'Agung Volcano View', 'cat_label' => 'Nature'],
-        ['id' => 18, 'src' => 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?q=80&w=1200', 'title' => 'Besakih Mother Temple', 'cat_label' => 'Temple'],
-        ['id' => 19, 'src' => 'https://images.unsplash.com/photo-1471243826064-e53f63889c7b?q=80&w=1200', 'title' => 'Jimbaran Seafood Dinner', 'cat_label' => 'Beach'],
-        ['id' => 20, 'src' => 'https://images.unsplash.com/photo-1592364395653-83e648b20cc2?q=80&w=1200', 'title' => 'Balinese Offering Art', 'cat_label' => 'Culture'],
-        ['id' => 21, 'src' => 'https://images.unsplash.com/photo-1622460895588-0da0b93ce9ce?q=80&w=1200', 'title' => 'Gate of Heaven Lempuyang', 'cat_label' => 'Temple'],
-        ['id' => 22, 'src' => 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=1200', 'title' => 'Morning Tropical Forest', 'cat_label' => 'Nature'],
-        ['id' => 23, 'src' => 'https://images.unsplash.com/photo-1548032885-b5e38734688a?q=80&w=1200', 'title' => 'Sanur Sunrise Walk', 'cat_label' => 'Beach'],
-        ['id' => 24, 'src' => 'https://images.unsplash.com/photo-1549893072-4bc678117f45?q=80&w=1200', 'title' => 'Batik Craft Session', 'cat_label' => 'Culture'],
-    ];
+    public $perPage = 10;
+
+    public function loadMore()
+    {
+        $this->perPage += 10;
+    }
 
     #[Computed]
     public function galleries()
     {
-        $images = (object) $this->allImages;
-        return $images::paginate(9);
+        return Gallery::orderBy('id', 'desc')->paginate($this->perPage);
     }
 };
 ?>
@@ -94,25 +74,27 @@ new class extends Component {
         <button class="lightbox-close" id="lightboxClose"><i class="bi bi-x-lg"></i></button>
         <button class="lightbox-prev" id="lightboxPrev"><i class="bi bi-chevron-left"></i></button>
         <button class="lightbox-next" id="lightboxNext"><i class="bi bi-chevron-right"></i></button>
-        <img src="" id="lightboxImg" alt="Gallery Zoom">
-        <div class="lightbox-caption">
-            <h6 id="lightboxTitle"></h6>
-            <span id="lightboxCat"></span>
+        <div>
+            <img src="" id="lightboxImg" alt="Gallery Zoom">
+            <div class="lightbox-caption">
+                <h6 id="lightboxTitle"></h6>
+                <span id="lightboxCat"></span>
+            </div>
         </div>
     </div>
 
     {{-- Hero --}}
     <header class="header-gallery py-10 position-relative overflow-hidden">
         <div class="header-bg w-100 h-100 position-absolute top-0 start-0">
-            <img src="https://images.unsplash.com/photo-1623091411395-09e79fdbfcf5?q=80&w=1920&auto=format&fit=crop"
-                alt="Gallery Hero" class="w-100 h-100 object-fit-cover">
+            <img src="https://images.unsplash.com/photo-1549893072-4bc678117f45?q=80&w=1200" alt="Gallery Hero"
+                class="w-100 h-100 object-fit-cover">
         </div>
         <div class="header-overlay w-100 h-100 position-absolute top-0 start-0"></div>
         <div class="container position-relative z-1 text-center py-5" data-aos="fade-up">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb justify-content-center mb-4">
-                    <li class="breadcrumb-item"><a href="{{ route('public.home') }}" class="text-white-50"
-                            wire:navigate>Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('public.home') }}"
+                            class="text-decoration-none text-white-50" wire:navigate>Home</a></li>
                     <li class="breadcrumb-item active text-white">Gallery</li>
                 </ol>
             </nav>
@@ -126,13 +108,13 @@ new class extends Component {
         <div class="container">
             <div class="gallery-grid" id="galleryGrid">
                 @foreach ($this->galleries() as $gallery)
-                    <div class="gallery-item" data-src="{{ $gallery['src'] }}" data-title="{{ $gallery['title'] }}"
-                        data-cat="{{ $gallery['cat_label'] }}">
-                        <img src="{{ $gallery['src'] }}" alt="{{ $gallery['title'] }}" loading="lazy">
+                    <div class="gallery-item" data-src="{{ $gallery->image }}" data-title="{{ $gallery->title }}"
+                        data-cat="{{ $gallery->category }}" data-aos="zoom-in">
+                        <img src="{{ $gallery->image }}" alt="{{ $gallery->title }}" loading="lazy">
                         <div class="gallery-overlay">
                             <div class="gallery-caption">
-                                <h6>{{ $img['title'] }}</h6>
-                                <span>{{ $img['cat_label'] }}</span>
+                                <h6>{{ $gallery->title }}</h6>
+                                <span>{{ $gallery->category }}</span>
                             </div>
                         </div>
                         <div class="gallery-zoom"><i class="bi bi-zoom-in"></i></div>
@@ -140,12 +122,17 @@ new class extends Component {
                 @endforeach
             </div>
 
-            {{-- @if ($this->hasMore())
-                <div id="loadMoreSentinel"
-                    style="height:120px;display:flex;align-items:center;justify-content:center;margin-top:3rem;">
-                    <div class="loading-dots"><span></span><span></span><span></span></div>
+
+            @if ($this->galleries()->hasMorePages())
+                <div x-intersect="$wire.loadMore()" class="text-center pt-5">
+                    <i class="bi bi-arrow-down text-primary fs-1"></i>
                 </div>
-            @endif --}}
+            @else
+                <div class="text-center pt-5">
+                    <i class="bi bi-check text-primary fs-1"></i>
+                </div>
+            @endif
+
         </div>
     </section>
 
@@ -200,14 +187,16 @@ new class extends Component {
                     lbCurrent = lbItems.indexOf(gItem);
                     _lbUpdate();
                     lb.classList.add('open');
-                    document.body.style.overflow = 'hidden';
+                    document.body.classList.add('no-scroll');
+                    document.documentElement.classList.add('no-scroll');
                     return;
                 }
 
                 // Close logic
                 if (e.target.closest('#lightboxClose') || e.target === lb) {
                     lb.classList.remove('open');
-                    document.body.style.overflow = '';
+                    document.body.classList.remove('no-scroll');
+                    document.documentElement.classList.remove('no-scroll');
                     return;
                 }
 
@@ -229,7 +218,8 @@ new class extends Component {
                 if (!lb || !lb.classList.contains('open')) return;
                 if (e.key === 'Escape') {
                     lb.classList.remove('open');
-                    document.body.style.overflow = '';
+                    document.body.classList.remove('no-scroll');
+                    document.documentElement.classList.remove('no-scroll');
                 }
                 if (e.key === 'ArrowLeft') {
                     lbCurrent = (lbCurrent - 1 + lbItems.length) % lbItems.length;
@@ -243,34 +233,3 @@ new class extends Component {
         }
     </script>
 @endpush
-
-@script
-    <script>
-        let obs = null;
-        let busy = false;
-
-        function _init() {
-            if (obs) obs.disconnect();
-            const sen = document.getElementById('loadMoreSentinel');
-            if (!sen) return;
-
-            obs = new IntersectionObserver((es) => {
-                if (es[0].isIntersecting && !busy) {
-                    busy = true;
-                    $wire.loadMore().then(() => {
-                        busy = false;
-                        setTimeout(_init, 400); // Re-init after DOM settlers
-                    }).catch(() => {
-                        busy = false;
-                        setTimeout(_init, 1000);
-                    });
-                }
-            }, {
-                rootMargin: '120px',
-                threshold: 0.1
-            });
-            obs.observe(sen);
-        }
-        _init();
-    </script>
-@endscript

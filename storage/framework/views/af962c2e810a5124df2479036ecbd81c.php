@@ -24,7 +24,7 @@ use Livewire\Component;
     </header>
 
     <!-- Section: Contact Channels -->
-    <section class="section-contact" style="background-color: #ffffff; padding: 5rem 0 6rem;">
+    <section class="section-contact py-10">
         <div class="container">
 
             
@@ -48,11 +48,11 @@ use Livewire\Component;
                     </a>
                 </div>
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <a href="mailto:hello@majesticbalitrip.com"
+                    <a href="mailto:hello@nirantaravoyages.com"
                         class="contact-channel-card text-decoration-none d-block">
                         <div class="icon-box"><i class="bi bi-envelope-fill"></i></div>
                         <h5>Email Us</h5>
-                        <p>hello@majesticbalitrip.com</p>
+                        <p>hello@nirantaravoyages.com</p>
                         <span class="channel-hint">We'll reply within 24 hours</span>
                     </a>
                 </div>
@@ -61,7 +61,7 @@ use Livewire\Component;
                         class="contact-channel-card text-decoration-none d-block">
                         <div class="icon-box"><i class="bi bi-whatsapp"></i></div>
                         <h5>WhatsApp</h5>
-                        <p>@majesticbalitrip</p>
+                        <p>@nirantaravoyages</p>
                         <span class="channel-hint">Quick response guaranteed</span>
                     </a>
                 </div>
@@ -98,7 +98,7 @@ use Livewire\Component;
                             <div class="mb-4">
                                 <label class="form-label">Subject</label>
                                 <input type="text" wire:model="subject" class="form-control"
-                                    placeholder="e.g. 7-Day Bali Private Tour" required>
+                                    placeholder="e.g. 7-Day Bali Private Package" required>
                             </div>
                             <div class="mb-5">
                                 <label class="form-label">Message</label>

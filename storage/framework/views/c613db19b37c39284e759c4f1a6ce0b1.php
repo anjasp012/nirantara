@@ -2,6 +2,7 @@
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Computed;
+use App\Models\Gallery;
 ?>
 
 <?php $__env->startPush('styles'); ?>
@@ -14,25 +15,27 @@ use Livewire\Attributes\Computed;
         <button class="lightbox-close" id="lightboxClose"><i class="bi bi-x-lg"></i></button>
         <button class="lightbox-prev" id="lightboxPrev"><i class="bi bi-chevron-left"></i></button>
         <button class="lightbox-next" id="lightboxNext"><i class="bi bi-chevron-right"></i></button>
-        <img src="" id="lightboxImg" alt="Gallery Zoom">
-        <div class="lightbox-caption">
-            <h6 id="lightboxTitle"></h6>
-            <span id="lightboxCat"></span>
+        <div>
+            <img src="" id="lightboxImg" alt="Gallery Zoom">
+            <div class="lightbox-caption">
+                <h6 id="lightboxTitle"></h6>
+                <span id="lightboxCat"></span>
+            </div>
         </div>
     </div>
 
     
     <header class="header-gallery py-10 position-relative overflow-hidden">
         <div class="header-bg w-100 h-100 position-absolute top-0 start-0">
-            <img src="https://images.unsplash.com/photo-1623091411395-09e79fdbfcf5?q=80&w=1920&auto=format&fit=crop"
-                alt="Gallery Hero" class="w-100 h-100 object-fit-cover">
+            <img src="https://images.unsplash.com/photo-1549893072-4bc678117f45?q=80&w=1200" alt="Gallery Hero"
+                class="w-100 h-100 object-fit-cover">
         </div>
         <div class="header-overlay w-100 h-100 position-absolute top-0 start-0"></div>
         <div class="container position-relative z-1 text-center py-5" data-aos="fade-up">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb justify-content-center mb-4">
-                    <li class="breadcrumb-item"><a href="<?php echo e(route('public.home')); ?>" class="text-white-50"
-                            wire:navigate>Home</a></li>
+                    <li class="breadcrumb-item"><a href="<?php echo e(route('public.home')); ?>"
+                            class="text-decoration-none text-white-50" wire:navigate>Home</a></li>
                     <li class="breadcrumb-item active text-white">Gallery</li>
                 </ol>
             </nav>
@@ -46,13 +49,13 @@ use Livewire\Attributes\Computed;
         <div class="container">
             <div class="gallery-grid" id="galleryGrid">
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $this->galleries(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $gallery): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
-                    <div class="gallery-item" data-src="<?php echo e($gallery['src']); ?>" data-title="<?php echo e($gallery['title']); ?>"
-                        data-cat="<?php echo e($gallery['cat_label']); ?>">
-                        <img src="<?php echo e($gallery['src']); ?>" alt="<?php echo e($gallery['title']); ?>" loading="lazy">
+                    <div class="gallery-item" data-src="<?php echo e($gallery->image); ?>" data-title="<?php echo e($gallery->title); ?>"
+                        data-cat="<?php echo e($gallery->category); ?>" data-aos="zoom-in">
+                        <img src="<?php echo e($gallery->image); ?>" alt="<?php echo e($gallery->title); ?>" loading="lazy">
                         <div class="gallery-overlay">
                             <div class="gallery-caption">
-                                <h6><?php echo e($img['title']); ?></h6>
-                                <span><?php echo e($img['cat_label']); ?></span>
+                                <h6><?php echo e($gallery->title); ?></h6>
+                                <span><?php echo e($gallery->category); ?></span>
                             </div>
                         </div>
                         <div class="gallery-zoom"><i class="bi bi-zoom-in"></i></div>
@@ -60,7 +63,17 @@ use Livewire\Attributes\Computed;
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
 
-            
+
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($this->galleries()->hasMorePages()): ?>
+                <div x-intersect="$wire.loadMore()" class="text-center pt-5">
+                    <i class="bi bi-arrow-down text-primary fs-1"></i>
+                </div>
+            <?php else: ?>
+                <div class="text-center pt-5">
+                    <i class="bi bi-check text-primary fs-1"></i>
+                </div>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
         </div>
     </section>
 
@@ -91,42 +104,4 @@ use Livewire\Attributes\Computed;
 
 <?php $__env->startPush('scripts'); ?>
     
-<?php $__env->stopPush(); ?>
-
-    <?php
-        $__scriptKey = '219709194-0';
-        ob_start();
-    ?>
-    <script>
-        let obs = null;
-        let busy = false;
-
-        function _init() {
-            if (obs) obs.disconnect();
-            const sen = document.getElementById('loadMoreSentinel');
-            if (!sen) return;
-
-            obs = new IntersectionObserver((es) => {
-                if (es[0].isIntersecting && !busy) {
-                    busy = true;
-                    $wire.loadMore().then(() => {
-                        busy = false;
-                        setTimeout(_init, 400); // Re-init after DOM settlers
-                    }).catch(() => {
-                        busy = false;
-                        setTimeout(_init, 1000);
-                    });
-                }
-            }, {
-                rootMargin: '120px',
-                threshold: 0.1
-            });
-            obs.observe(sen);
-        }
-        _init();
-    </script>
-    <?php
-        $__output = ob_get_clean();
-
-        \Livewire\store($this)->push('scripts', $__output, $__scriptKey)
-    ?><?php /**PATH C:\laragon\www\majesticbalitrip\storage\framework/views/livewire/views/90e781e6.blade.php ENDPATH**/ ?>
+<?php $__env->stopPush(); ?><?php /**PATH C:\laragon\www\majesticbalitrip\storage\framework/views/livewire/views/90e781e6.blade.php ENDPATH**/ ?>

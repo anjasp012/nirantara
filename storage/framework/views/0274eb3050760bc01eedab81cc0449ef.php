@@ -30,8 +30,9 @@ use Livewire\WithPagination;
                         <tr>
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
-                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($package->thumbnail): ?>
-                                        <img src="<?php echo e(asset('storage/' . $package->thumbnail)); ?>" class="rounded-3 me-3"
+                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($package->image): ?>
+                                        <img src="<?php echo e(Str::startsWith($package->image, 'http') ? $package->image : asset('storage/' . $package->image)); ?>"
+                                            class="rounded-3 me-3"
                                             style="width: 45px; height: 45px; object-fit: cover;">
                                     <?php else: ?>
                                         <div class="rounded-3 me-3 bg-light d-flex align-items-center justify-content-center"
@@ -45,13 +46,16 @@ use Livewire\WithPagination;
                                     </div>
                                 </div>
                             </td>
-                            <td class="fw-bold text-dark"><?php echo money($package->price, 'USD', true); ?></td>
+
+                            <td class="fw-bold text-dark">$<?php echo e(number_format($package->price, 0)); ?></td>
                             <td><?php echo e($package->duration); ?></td>
                             <td>
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($package->is_active): ?>
-                                    <span class="status-pill status-confirmed">Active</span>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($package->is_published): ?>
+                                    <span class="status-pill status-confirmed px-2 py-1 rounded-pill small"
+                                        style="background-color: #e6fcf5; color: #0ca678;">Published</span>
                                 <?php else: ?>
-                                    <span class="status-pill status-pending text-muted">Inactive</span>
+                                    <span class="status-pill status-pending text-muted px-2 py-1 rounded-pill small"
+                                        style="background-color: #f8f9fa;">Draft</span>
                                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                             </td>
                             <td class="pe-4 text-end">

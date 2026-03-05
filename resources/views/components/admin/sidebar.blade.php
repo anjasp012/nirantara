@@ -1,6 +1,10 @@
 <aside id="sidebar-wrapper">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <a href="{{ route('admin.dashboard') }}" wire:navigate class="sidebar-brand mb-0">Majestic.</a>
+        <a href="{{ route('admin.dashboard') }}" wire:navigate class="sidebar-brand mb-0 d-flex align-items-center">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="Nirantara" style="height: 40px; width: auto;"
+                class="me-2 rounded-circle">
+            <span>Nirantara</span>
+        </a>
         <button class="btn btn-close d-lg-none" x-on:click="sidebarOpen = false"></button>
     </div>
 
@@ -8,10 +12,6 @@
         <a href="{{ route('admin.dashboard') }}" wire:navigate
             class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
             <i class="bi bi-grid-1x2"></i> <span>Dashboard</span>
-        </a>
-        <a href="{{ route('admin.bookings') }}" wire:navigate
-            class="nav-link {{ request()->routeIs('admin.bookings') ? 'active' : '' }}">
-            <i class="bi bi-calendar-check"></i> <span>Bookings</span>
         </a>
 
         <div class="text-muted small fw-bold text-uppercase px-3 mt-4 mb-2"
@@ -21,26 +21,14 @@
             class="nav-link {{ request()->routeIs('admin.packages.*') ? 'active' : '' }}">
             <i class="bi bi-box-seam"></i> <span>Packages</span>
         </a>
-        <a href="{{ route('admin.destinations') }}" wire:navigate
-            class="nav-link {{ request()->routeIs('admin.destinations') ? 'active' : '' }}">
+        <a href="{{ route('admin.destinations.index') }}" wire:navigate
+            class="nav-link {{ request()->routeIs('admin.destinations.*') ? 'active' : '' }}">
             <i class="bi bi-map"></i> <span>Destinations</span>
-        </a>
-        <a href="{{ route('admin.itineraries') }}" wire:navigate
-            class="nav-link {{ request()->routeIs('admin.itineraries') ? 'active' : '' }}">
-            <i class="bi bi-journal-album"></i> <span>Itineraries</span>
-        </a>
-        <a href="{{ route('admin.addons') }}" wire:navigate
-            class="nav-link {{ request()->routeIs('admin.addons') ? 'active' : '' }}">
-            <i class="bi bi-puzzle"></i> <span>Add-Ons</span>
         </a>
 
         <div class="text-muted small fw-bold text-uppercase px-3 mt-4 mb-2"
             style="font-size: 0.7rem; letter-spacing: 0.05em;">Website Content</div>
 
-        <a href="{{ route('admin.pages') }}" wire:navigate
-            class="nav-link {{ request()->routeIs('admin.pages') ? 'active' : '' }}">
-            <i class="bi bi-file-earmark-text"></i> <span>Pages & Policy</span>
-        </a>
         <a href="{{ route('admin.gallery') }}" wire:navigate
             class="nav-link {{ request()->routeIs('admin.gallery') ? 'active' : '' }}">
             <i class="bi bi-images"></i> <span>Gallery</span>
@@ -62,7 +50,7 @@
     <div class="sidebar-footer dropup">
         <a href="#" class="user-mini dropdown-toggle text-decoration-none" data-bs-toggle="dropdown"
             aria-expanded="false">
-            <img src="https://ui-avatars.com/api/?name=Admin&background=111&color=fff" class="avatar me-3"
+            <img src="https://ui-avatars.com/api/?name=Admin&background=c5a059&color=fff" class="avatar me-3"
                 alt="Admin">
             <div class="d-flex flex-column text-start flex-grow-1">
                 <span class="fw-bold fs-7">Admin User</span>

@@ -23,7 +23,7 @@ new class extends Component {
                     <li class="breadcrumb-item active" aria-current="page">About Us</li>
                 </ol>
             </nav>
-            <h1 class="display-3 font-tenor text-uppercase text-white mb-0 ls-4">The Majestic Soul</h1>
+            <h1 class="display-3 font-tenor text-uppercase text-white mb-0 ls-4">The Nirantara Soul</h1>
             <div class="mx-auto bg-primary mt-4" style="width: 60px; height: 2px;"></div>
         </div>
     </header>
@@ -35,7 +35,7 @@ new class extends Component {
                 <div class="col-lg-6" data-aos="fade-right">
                     <div class="story-image-overlap">
                         <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=1000&auto=format&fit=crop"
-                            class="main-img img-fluid shadow-lg" alt="Majestic Bali View">
+                            class="main-img img-fluid shadow-lg" alt="Nirantara View">
                         <img src="https://images.unsplash.com/photo-1518730573647-359c73385dc5?q=80&w=600&auto=format&fit=crop"
                             class="sub-img shadow-sm" alt="Bali Traditional">
                     </div>
@@ -45,7 +45,7 @@ new class extends Component {
                         <h6 class="text-primary text-uppercase ls-3 fw-bold mb-3 small">Our Legacy</h6>
                         <h2 class="h1 font-tenor text-uppercase mb-4">A Journey Beyond the Ordinary</h2>
                         <p class="text-secondary leading-relaxed mb-4">
-                            Founded by a group of passionate Bali enthusiasts and local experts, Majestic Bali Trip was
+                            Founded by a group of passionate Bali enthusiasts and local experts, Nirantara Voyages was
                             born from a shared vision: to redefine luxury travel as a deeply personal and soul-stirring
                             experience. We believe that true luxury isn't just about five-star stays, but about the
                             rarity of
@@ -63,7 +63,7 @@ new class extends Component {
                             </div>
                             <div class="col-6">
                                 <h4 class="font-tenor h2 text-primary mb-1">500+</h4>
-                                <p class="text-muted small ls-1 text-uppercase">Curated Tours</p>
+                                <p class="text-muted small ls-1 text-uppercase">Curated Packages</p>
                             </div>
                         </div>
                     </div>

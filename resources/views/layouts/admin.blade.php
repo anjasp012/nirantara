@@ -39,8 +39,8 @@
                 <div class="dropdown">
                     <a href="#" class="user-mini dropdown-toggle text-decoration-none" data-bs-toggle="dropdown"
                         aria-expanded="false">
-                        <img src="https://ui-avatars.com/api/?name=Admin&background=111&color=fff" class="avatar me-2"
-                            alt="Admin" style="width: 32px; height: 32px;">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=c5a059&color=fff"
+                            class="avatar me-2" alt="Admin" style="width: 32px; height: 32px;">
                         <div class="d-none d-md-flex flex-column text-start me-2">
                             <span class="fw-bold fs-7 lh-sm text-dark">Admin User</span>
                         </div>

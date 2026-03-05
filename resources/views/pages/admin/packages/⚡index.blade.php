@@ -11,7 +11,7 @@ new #[Layout('layouts.admin')] class extends Component {
     public function delete(Package $package)
     {
         $package->delete();
-        $this->dispatch('toast', type: 'success', message: 'Package deleted successfully.');
+        $this->dispatch('toast', ['type' => 'success', 'message' => 'Package deleted successfully.']);
     }
 
     public function with()
@@ -50,8 +50,9 @@ new #[Layout('layouts.admin')] class extends Component {
                         <tr>
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
-                                    @if ($package->thumbnail)
-                                        <img src="{{ asset('storage/' . $package->thumbnail) }}" class="rounded-3 me-3"
+                                    @if ($package->image)
+                                        <img src="{{ Str::startsWith($package->image, 'http') ? $package->image : asset('storage/' . $package->image) }}"
+                                            class="rounded-3 me-3"
                                             style="width: 45px; height: 45px; object-fit: cover;">
                                     @else
                                         <div class="rounded-3 me-3 bg-light d-flex align-items-center justify-content-center"
@@ -65,13 +66,16 @@ new #[Layout('layouts.admin')] class extends Component {
                                     </div>
                                 </div>
                             </td>
-                            <td class="fw-bold text-dark">@money($package->price, 'USD', true)</td>
+
+                            <td class="fw-bold text-dark">${{ number_format($package->price, 0) }}</td>
                             <td>{{ $package->duration }}</td>
                             <td>
-                                @if ($package->is_active)
-                                    <span class="status-pill status-confirmed">Active</span>
+                                @if ($package->is_published)
+                                    <span class="status-pill status-confirmed px-2 py-1 rounded-pill small"
+                                        style="background-color: #e6fcf5; color: #0ca678;">Published</span>
                                 @else
-                                    <span class="status-pill status-pending text-muted">Inactive</span>
+                                    <span class="status-pill status-pending text-muted px-2 py-1 rounded-pill small"
+                                        style="background-color: #f8f9fa;">Draft</span>
                                 @endif
                             </td>
                             <td class="pe-4 text-end">

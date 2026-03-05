@@ -1,6 +1,68 @@
+// Hide native scrollbars globally
+html,
+body {
+    scrollbar-width: none !important; // Firefox
+    -ms-overflow-style: none !important; // IE/Edge
+
+    &::-webkit-scrollbar {
+        display: none !important; // Chrome/Safari
+    }
+
+    &.no-scroll {
+        overflow: hidden !important;
+        height: 100vh !important;
+
+        .custom-scrollbar-track {
+            display: none !important;
+        }
+    }
+}
+
+.app-page {
+    overflow-y: overlay; // Makes scrollbar float over content in Blink/Webkit
+}
+
+// Custom Floating Scrollbar UI
+.custom-scrollbar-track {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: 3px;
+    z-index: 100000;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: width 0.3s ease;
+
+    &:hover {
+        width: 5px;
+
+        .custom-scrollbar-thumb {
+            background: #3b82f6;
+        }
+    }
+
+    .custom-scrollbar-thumb {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        min-height: 40px;
+        background: linear-gradient(to bottom, $primary, darken($primary, 10%));
+        border-radius: 10px;
+        transition: background 0.3s ease;
+        box-shadow: 0 0 10px rgba($primary, 0.2);
+    }
+}
+
+.user-select-none {
+    user-select: none !important;
+}
+
 .app-page {
     --font-display: 'Tenor Sans', sans-serif;
-    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans',
+        sans-serif;
     font-family: var(--font-body);
 
     .container-fluid {

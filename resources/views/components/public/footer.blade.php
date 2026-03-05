@@ -4,8 +4,10 @@
             <!-- Brand & Perspective -->
             <div class="col-lg-4 col-md-12 text-start">
                 <div class="footer-brand mb-4">
-                    <h2 class="font-tenor text-uppercase ls-4 mb-0 h4">Majestic</h2>
-                    <span class="small ls-2 text-primary fw-bold" style="font-size: 0.6rem;">BALI TRIP</span>
+                    <img src="{{ asset('assets/images/logo.png') }}" alt="Nirantara Voyages"
+                        style="height: 60px; width: auto;" class="mb-3 rounded-circle">
+                    <h2 class="font-tenor text-uppercase ls-4 mb-0 h4">Nirantara</h2>
+                    <span class="small ls-2 text-primary fw-bold" style="font-size: 0.6rem;">VOYAGES</span>
                 </div>
                 <p class="text-white-50 mb-4 pe-lg-5 small" style="line-height: 1.8; max-width: 300px;">
                     Curators of ultraluxe, tailormade journeys across the Indonesian archipelago. Crafting narratives
@@ -22,10 +24,10 @@
             <div class="col-lg-2 col-6 text-start">
                 <h6 class="font-tenor text-uppercase ls-2 mb-4 small fw-bold text-white">Explore</h6>
                 <ul class="footer-links list-unstyled p-0 m-0">
-                    <li><a href="#">Destinations</a></li>
-                    <li><a href="#">Tour Packages</a></li>
-                    <li><a href="#">Experiences</a></li>
-                    <li><a href="#">Private Villas</a></li>
+                    <li><a href="{{ route('public.packages') }}" wire:navigate>Packages</a></li>
+                    <li><a href="{{ route('public.gallery') }}" wire:navigate>Gallery</a></li>
+                    <li><a href="{{ route('public.testimonials') }}" wire:navigate>Testimonials</a></li>
+                    <li><a href="{{ route('public.blog') }}" wire:navigate>Blog</a></li>
                 </ul>
             </div>
 
@@ -33,10 +35,8 @@
             <div class="col-lg-2 col-6 text-start">
                 <h6 class="font-tenor text-uppercase ls-2 mb-4 small fw-bold text-white">Company</h6>
                 <ul class="footer-links list-unstyled p-0 m-0">
-                    <li><a href="#">Our Story</a></li>
-                    <li><a href="#">Why Majestic</a></li>
-                    <li><a href="#">Experts</a></li>
-                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="{{ route('public.about') }}" wire:navigate>About Us</a></li>
+                    <li><a href="{{ route('public.contact') }}" wire:navigate>Contact</a></li>
                 </ul>
             </div>
 
@@ -54,7 +54,7 @@
         <!-- Copyright & Legal -->
         <div
             class="footer-bottom border-top mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
-            <p class="small mb-0 opacity-40">© 2026 Majestic Bali Trip. All rights reserved.</p>
+            <p class="small mb-0 opacity-40">© 2026 Nirantara Voyages. All rights reserved.</p>
             <div class="legal-links d-flex gap-4">
                 <a href="#" class="small hover-white opacity-40">Privacy Policy</a>
                 <a href="#" class="small hover-white opacity-40">Terms of Service</a>

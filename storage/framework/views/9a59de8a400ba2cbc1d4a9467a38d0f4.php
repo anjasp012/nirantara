@@ -1,5 +1,7 @@
 <?php
 use Livewire\Component;
+use App\Models\Package;
+use App\Models\Destination;
 ?>
 
 <?php $__env->startPush('styles'); ?>
@@ -11,22 +13,11 @@ use Livewire\Component;
     <header>
         <div class="swiper mySwiper swiper-header">
             <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <img
-                        src="https://images.unsplash.com/photo-1546484475-7f7bd55792da?q=80&w=1920&auto=format&fit=crop" />
-                </div>
-                <div class="swiper-slide">
-                    <img
-                        src="https://images.unsplash.com/photo-1518730573647-359c73385dc5?q=80&w=1632&auto=format&fit=crop" />
-                </div>
-                <div class="swiper-slide">
-                    <img
-                        src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1920&auto=format&fit=crop" />
-                </div>
-                <div class="swiper-slide">
-                    <img
-                        src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=1920&auto=format&fit=crop" />
-                </div>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $sliderDestinations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $destination): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                    <div class="swiper-slide">
+                        <img src="<?php echo e($destination->image); ?>" alt="<?php echo e($destination->name); ?>" />
+                    </div>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
         </div>
         <div class="header-overlay"></div>
@@ -38,106 +29,35 @@ use Livewire\Component;
                             <div class="progress-bar position-absolute top-50 start-50 translate-middle"></div>
                             <div class="swiper-header-info-pagination d-flex flex-column justify-content-between align-items-center py-5"
                                 style="min-height: 70vh">
-                                <div class="nav-num d-flex align-items-center justify-content-center rounded-circle"
-                                    data-index="0">
-                                    <span class="text-white">1</span>
-                                </div>
-                                <div class="nav-num d-flex align-items-center justify-content-center rounded-circle"
-                                    data-index="1">
-                                    <span class="text-white">2</span>
-                                </div>
-                                <div class="nav-num d-flex align-items-center justify-content-center rounded-circle"
-                                    data-index="2">
-                                    <span class="text-white">3</span>
-                                </div>
-                                <div class="nav-num d-flex align-items-center justify-content-center rounded-circle"
-                                    data-index="3">
-                                    <span class="text-white">4</span>
-                                </div>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $sliderDestinations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $destination): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                    <div class="nav-num d-flex align-items-center justify-content-center rounded-circle"
+                                        data-index="<?php echo e($index); ?>">
+                                        <span class="text-white"><?php echo e($index + 1); ?></span>
+                                    </div>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                             </div>
                         </div>
                         <div class="swiper mySwiper swiper-header-info">
                             <div class="swiper-wrapper">
-                                <div class="swiper-slide">
-                                    <div class="section-title">
-                                        <h1 class="text-white">Uluwatu</h1>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $sliderDestinations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $destination): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                    <div class="swiper-slide">
+                                        <div class="section-title">
+                                            <h1 class="text-white"><?php echo e($destination->name); ?></h1>
+                                        </div>
+                                        <div class="section-subtitle">
+                                            <p class='text-white'>
+                                                <?php echo e($destination->short_description ?? Str::limit($destination->description, 100)); ?>
+
+                                            </p>
+                                        </div>
+
+                                        <a href="<?php echo e(route('public.destination-detail', $destination->slug)); ?>"
+                                            wire:navigate class="btn btn-lg btn-primary btn-explore fw-bold py-3 px-5">
+                                            <span>Explore</span>
+                                            <i class="bi bi-arrow-right ms-3"></i>
+                                        </a>
                                     </div>
-                                    <div class="section-subtitle">
-                                        <p class='text-white'>
-                                            Experience the magic of Bali's south coast. Witness the iconic Kecak
-                                            fire
-                                            dance set against a breathtaking clifftop sunset overlooking the vast
-                                            Indian
-                                            Ocean.</p>
-                                    </div>
-
-
-                                    <a href="" class="btn btn-lg btn-primary btn-explore fw-bold py-3 px-5">
-                                        <span>Explore</span>
-                                        <i class="bi bi-arrow-right ms-3"></i>
-                                    </a>
-
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="section-title">
-                                        <h1 class="text-white">Mount Batur</h1>
-                                    </div>
-                                    <div class="section-subtitle">
-                                        <p class='text-white'>
-                                            Embark on an unforgettable sunrise trek to the summit of an active
-                                            volcano.
-                                            Stand above the clouds and watch the world wake up in a spectacular
-                                            golden
-                                            glow.</p>
-                                    </div>
-
-
-                                    <a href="" class="btn btn-lg btn-primary btn-explore fw-bold py-3 px-5">
-                                        <span>Explore</span>
-                                        <i class="bi bi-arrow-right ms-3"></i>
-                                    </a>
-
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="section-title">
-                                        <h1 class="text-white">Monkey Forest</h1>
-                                    </div>
-                                    <div class="section-subtitle">
-                                        <p class='text-white'>
-                                            Dive into the heart of Ubud's spiritual and natural charm. Wandered
-                                            through
-                                            lush ancient jungles inhabited by playful monkeys and discover hidden
-                                            forest
-                                            temples.</p>
-                                    </div>
-
-
-                                    <a href="" class="btn btn-lg btn-primary btn-explore fw-bold py-3 px-5">
-                                        <span>Explore</span>
-                                        <i class="bi bi-arrow-right ms-3"></i>
-                                    </a>
-
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="section-title">
-                                        <h1 class="text-white">Kelingking Beach</h1>
-                                    </div>
-                                    <div class="section-subtitle">
-                                        <p class='text-white'>
-                                            Discover the rugged beauty of Nusa Penida's most iconic coastal gem.
-                                            Marvel
-                                            at the T-Rex shaped cliff and the pristine turquoise waters of the
-                                            hidden
-                                            bay below.</p>
-                                    </div>
-
-
-                                    <a href="" class="btn btn-lg btn-primary btn-explore fw-bold py-3 px-5">
-                                        <span>Explore</span>
-                                        <i class="bi bi-arrow-right ms-3"></i>
-                                    </a>
-
-                                </div>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -145,83 +65,28 @@ use Livewire\Component;
                 <div class="col-lg-5 d-none d-lg-block">
                     <div class="swiper mySwiper swiper-header-navigate">
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <h5>Uluwatu</h5>
-                                <div class="d-flex align-items-center gap-1 mb-2">
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                </div>
-                                <div class="position-relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1546484475-7f7bd55792da?q=80&w=400&auto=format&fit=crop" />
-                                    <div class="position-absolute top-0 end-0 m-3">
-                                        <a href=""
-                                            class="btn btn-light d-flex align-items-center justify-content-center rounded-circle text-secondary"
-                                            style="width: 50px; height: 50px;"><i class="bi bi-bookmark-fill"></i></a>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $sliderDestinations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $destination): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                <div class="swiper-slide">
+                                    <h5><?php echo e($destination->name); ?></h5>
+                                    <div class="d-flex align-items-center gap-1 mb-2">
+                                        <i class="bi bi-star-fill text-white"></i>
+                                        <i class="bi bi-star-fill text-white"></i>
+                                        <i class="bi bi-star-fill text-white"></i>
+                                        <i class="bi bi-star-fill text-white"></i>
+                                        <i class="bi bi-star-fill text-white"></i>
+                                    </div>
+                                    <div class="position-relative">
+                                        <img src="<?php echo e($destination->image); ?>" alt="Preview" />
+                                        <div class="position-absolute top-0 end-0 m-3">
+                                            <a href="<?php echo e(route('public.destination-detail', $destination->slug)); ?>"
+                                                wire:navigate
+                                                class="btn btn-light d-flex align-items-center justify-content-center rounded-circle text-secondary"
+                                                style="width: 50px; height: 50px;"><i
+                                                    class="bi bi-bookmark-fill"></i></a>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <h5>Mount Batur</h5>
-                                <div class="d-flex align-items-center gap-1 mb-2">
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                </div>
-                                <div class="position-relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1518730573647-359c73385dc5?q=80&w=1632&auto=format&fit=crop" />
-                                    <div class="position-absolute top-0 end-0 m-3">
-                                        <a href=""
-                                            class="btn btn-light d-flex align-items-center justify-content-center rounded-circle text-secondary"
-                                            style="width: 50px; height: 50px;"><i
-                                                class="bi bi-bookmark-fill text-warning"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <h5>Monkey Forest</h5>
-                                <div class="d-flex align-items-center gap-1 mb-2">
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                </div>
-                                <div class="position-relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&auto=format&fit=crop" />
-                                    <div class="position-absolute top-0 end-0 m-3">
-                                        <a href=""
-                                            class="btn btn-light d-flex align-items-center justify-content-center rounded-circle text-secondary"
-                                            style="width: 50px; height: 50px;"><i class="bi bi-bookmark-fill"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <h5>Kelingking Beach</h5>
-                                <div class="d-flex align-items-center gap-1 mb-2">
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                    <i class="bi bi-star-fill text-white opacity-50"></i>
-                                </div>
-                                <div class="position-relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=400&auto=format&fit=crop" />
-                                    <div class="position-absolute top-0 end-0 m-3">
-                                        <a href=""
-                                            class="btn btn-light d-flex align-items-center justify-content-center rounded-circle text-secondary"
-                                            style="width: 50px; height: 50px;"><i class="bi bi-bookmark-fill"></i></a>
-                                    </div>
-                                </div>
-                            </div>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -237,7 +102,6 @@ use Livewire\Component;
             </div>
         </div>
     </header>
-    </header>
 
     <!-- Section: Intro / Philosophy -->
     <section class="section-philosophy py-7 bg-white">
@@ -247,9 +111,9 @@ use Livewire\Component;
                     <div class="pe-lg-5">
                         <h6 class="text-primary text-uppercase ls-3 fw-bold mb-3 small">Our Philosophy</h6>
                         <h2 class="display-4 font-tenor text-uppercase mb-4">The Art of <span
-                                class="text-primary">Majestic</span> Travel</h2>
+                                class="text-primary">Nirantara</span> Travel</h2>
                         <p class="text-secondary leading-relaxed mb-4">
-                            At Majestic Bali Trip, we believe that travel is a personal narrative. We specialize in
+                            At Nirantara Voyages, we believe that travel is a personal narrative. We specialize in
                             private, tailormade journeys that go beyond the surface, connecting you with the soul of
                             Bali through exclusive access and localized expertise.
                         </p>
@@ -282,42 +146,22 @@ use Livewire\Component;
             </div>
 
             <div class="row g-4">
-                <div class="col-md-4" data-aos="fade-up">
-                    <div class="card-destination">
-                        <div class="img-container">
-                            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=800&auto=format&fit=crop"
-                                alt="Ubud">
-                        </div>
-                        <div class="card-content p-4 text-center">
-                            <h4 class="font-tenor text-uppercase mb-2">Ubud</h4>
-                            <p class="small text-muted mb-0">Cultural Heart & Emerald Terraces</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card-destination">
-                        <div class="img-container">
-                            <img src="https://images.unsplash.com/photo-1546484475-7f7bd55792da?q=80&w=800&auto=format&fit=crop"
-                                alt="Uluwatu">
-                        </div>
-                        <div class="card-content p-4 text-center">
-                            <h4 class="font-tenor text-uppercase mb-2">Uluwatu</h4>
-                            <p class="small text-muted mb-0">Clifftop Temples & Azure Horizons</p>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $destinations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $destination): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="<?php echo e($index * 100); ?>">
+                        <div class="card-destination">
+                            <div class="img-container">
+                                <img src="<?php echo e($destination->image); ?>" alt="<?php echo e($destination->name); ?>">
+                            </div>
+                            <a href="<?php echo e(route('public.destination-detail', $destination->slug)); ?>"
+                                class="text-decoration-none" wire:navigate>
+                                <div class="card-content p-4 text-center">
+                                    <h4 class="font-tenor text-uppercase mb-2 text-dark"><?php echo e($destination->name); ?></h4>
+                                    <p class="small text-muted mb-0"><?php echo e($destination->short_description); ?></p>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card-destination">
-                        <div class="img-container">
-                            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=800&auto=format&fit=crop"
-                                alt="Nusa Penida">
-                        </div>
-                        <div class="card-content p-4 text-center">
-                            <h4 class="font-tenor text-uppercase mb-2">Nusa Penida</h4>
-                            <p class="small text-muted mb-0">Rugged Beauty & Pristine Bays</p>
-                        </div>
-                    </div>
-                </div>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
         </div>
     </section>
@@ -327,7 +171,7 @@ use Livewire\Component;
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-5" data-aos="fade-right">
-                    <h6 class="text-primary text-uppercase ls-3 fw-bold mb-3 small">The Majestic Difference</h6>
+                    <h6 class="text-primary text-uppercase ls-3 fw-bold mb-3 small">The Nirantara Difference</h6>
                     <h2 class="h1 font-tenor text-uppercase mb-4">Why Travel With Us?</h2>
                     <p class="text-secondary mb-5">We go beyond the traditional tour to provide a service that is as
                         unique as your own signature.</p>
@@ -382,54 +226,40 @@ use Livewire\Component;
                     <h2 class="h1 font-tenor text-uppercase">Curated Collections</h2>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="#" class="btn btn-primary rounded-pill px-4 py-2 fw-bold ls-1 btn-sm">View All
+                    <a href="<?php echo e(route('public.packages')); ?>" wire:navigate
+                        class="btn btn-primary rounded-pill px-4 py-2 fw-bold ls-1 btn-sm">View All
                         Packages</a>
                 </div>
             </div>
 
             <div class="row g-4">
-                <div class="col-lg-6" data-aos="fade-up">
-                    <div
-                        class="package-horizontal rounded-4 bg-white shadow-sm overflow-hidden d-flex flex-column flex-md-row">
-                        <div class="package-img col-md-5">
-                            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600&auto=format&fit=crop"
-                                class="h-100 w-100 object-fit-cover" alt="Package 1">
-                        </div>
-                        <div class="package-body col-md-7 p-4 p-xl-5">
-                            <span class="text-primary small fw-black ls-2 text-uppercase mb-2 d-block">Immersion</span>
-                            <h4 class="font-tenor text-uppercase mb-3">Spiritual Heart</h4>
-                            <p class="small text-muted mb-4 lead">A deep dive into Ubud and Sidemen's ancient temples.
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center mt-auto">
-                                <span class="fw-bold text-dark fs-5">From $850</span>
-                                <a href="#"
-                                    class="text-primary text-decoration-none fw-black ls-1 small text-uppercase">Detail
-                                    <i class="bi bi-chevron-right ms-1"></i></a>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $curatedPackages; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $package): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="<?php echo e($index * 200); ?>">
+                        <div
+                            class="package-horizontal rounded-4 bg-white shadow-sm overflow-hidden d-flex flex-column flex-md-row">
+                            <div class="package-img col-md-5">
+                                <img src="<?php echo e(Str::startsWith($package->image, 'http') ? $package->image : asset('storage/' . $package->image)); ?>"
+                                    class="h-100 w-100 object-fit-cover" alt="<?php echo e($package->title); ?>">
+                            </div>
+                            <div class="package-body col-md-7 p-4 p-xl-5">
+                                <span
+                                    class="text-primary small fw-black ls-2 text-uppercase mb-2 d-block"><?php echo e($package->category ?? 'Premium Package'); ?></span>
+                                <h4 class="font-tenor text-uppercase mb-3"><?php echo e($package->title); ?></h4>
+                                <p class="small text-muted mb-4 lead">
+                                    <?php echo e(Str::limit($package->short_description, 80)); ?>
+
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="fw-bold text-dark fs-5">From
+                                        $<?php echo e(number_format($package->price, 0)); ?></span>
+                                    <a href="<?php echo e(route('public.package-detail', $package->slug)); ?>" wire:navigate
+                                        class="text-primary text-decoration-none fw-black ls-1 small text-uppercase">Detail
+                                        <i class="bi bi-chevron-right ms-1"></i></a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                    <div
-                        class="package-horizontal rounded-4 bg-white shadow-sm overflow-hidden d-flex flex-column flex-md-row">
-                        <div class="package-img col-md-5">
-                            <img src="https://images.unsplash.com/photo-1546484475-7f7bd55792da?q=80&w=600&auto=format&fit=crop"
-                                class="h-100 w-100 object-fit-cover" alt="Package 2">
-                        </div>
-                        <div class="package-body col-md-7 p-4 p-xl-5">
-                            <span
-                                class="text-primary small fw-black ls-2 text-uppercase mb-2 d-block">Refinement</span>
-                            <h4 class="font-tenor text-uppercase mb-3">Azure Peaks</h4>
-                            <p class="small text-muted mb-4 lead">Experience Uluwatu's luxury clifftop living.</p>
-                            <div class="d-flex justify-content-between align-items-center mt-auto">
-                                <span class="fw-bold text-dark fs-5">From $1,200</span>
-                                <a href="#"
-                                    class="text-primary text-decoration-none fw-black ls-1 small text-uppercase">Detail
-                                    <i class="bi bi-chevron-right ms-1"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
         </div>
     </section>
@@ -464,7 +294,7 @@ use Livewire\Component;
                         <div class="testimonial-card text-center px-lg-5">
                             <i class="bi bi-chat-left-quote text-primary fs-1 mb-4 d-block"></i>
                             <h3 class="font-tenor fst-italic leading-relaxed mb-5 h2 text-dark">
-                                "Majestic Bali Trip turned our honeymoon into a dream. Their local knowledge of hidden
+                                "Nirantara Voyages turned our honeymoon into a dream. Their local knowledge of hidden
                                 waterfalls was truly exceptional."
                             </h3>
                             <div class="d-flex align-items-center justify-content-center gap-3">
